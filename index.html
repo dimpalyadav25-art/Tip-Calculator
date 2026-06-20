@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tip Calculator</title>
+<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+
+</head>
+<body>
+
+<div class="stage">
+  <div class="receipt">
+    <div class="receipt-edge top"></div>
+
+    <header class="store-header">
+      <h1>Tip Calculator</h1>
+      <p class="subtext" id="dateLine"></p>
+      <div class="barcode" aria-hidden="true"></div>
+    </header>
+
+    <div class="divider dashed"></div>
+
+    <!-- BILL AMOUNT -->
+    <section class="field">
+      <label for="billInput">Bill amount</label>
+      <div class="amount-input">
+        <span class="currency">$</span>
+        <input type="number" id="billInput" inputmode="decimal" min="0" step="0.01" value="50.00">
+      </div>
+    </section>
+
+    <!-- TIP PERCENT -->
+    <section class="field">
+      <label id="tipLabel">Tip percent</label>
+      <div class="chip-row" role="group" aria-labelledby="tipLabel">
+        <button class="chip" data-tip="10" type="button">10%</button>
+        <button class="chip" data-tip="15" type="button">15%</button>
+        <button class="chip" data-tip="18" type="button">18%</button>
+        <button class="chip active" data-tip="20" type="button">20%</button>
+        <button class="chip" data-tip="25" type="button">25%</button>
+      </div>
+      <div class="custom-tip-row">
+        <input type="range" id="tipSlider" min="0" max="40" step="1" value="20" aria-label="Custom tip percent">
+        <span id="tipValueDisplay">20%</span>
+      </div>
+    </section>
+
+    <!-- NUMBER OF PEOPLE -->
+    <section class="field">
+      <label for="peopleInput">Split between</label>
+      <div class="stepper">
+        <button id="decPeople" type="button" aria-label="Decrease number of people">−</button>
+        <input type="number" id="peopleInput" min="1" value="2" inputmode="numeric">
+        <button id="incPeople" type="button" aria-label="Increase number of people">+</button>
+      </div>
+    </section>
+
+    <!-- BONUS FEATURE: round up each guest's share -->
+    <section class="field checkbox-field">
+      <label class="checkbox-label">
+        <input type="checkbox" id="roundUp">
+        <span>Round up each guest's total to the nearest dollar</span>
+      </label>
+    </section>
+
+    <!-- RESET BUTTON -->
+    <section class="field">
+      <button id="resetBtn" type="button" class="reset-btn">↺ Reset receipt</button>
+    </section>
+
+    <div class="divider dashed"></div>
+
+    <!-- RESULTS -->
+    <section class="totals" aria-live="polite">
+      <div class="line"><span>Subtotal</span><span id="outSubtotal">$0.00</span></div>
+      <div class="line"><span id="tipLineLabel">Tip (20%)</span><span id="outTip">$0.00</span></div>
+      <div class="divider solid thin"></div>
+      <div class="line total-line"><span>Total</span><span id="outTotal">$0.00</span></div>
+
+      <div class="divider dashed"></div>
+
+      <div class="per-person-block">
+        <p class="per-person-heading">Per guest &times; <span id="outPeopleCount">2</span></p>
+        <div class="line"><span>Tip / person</span><span id="outTipPerPerson">$0.00</span></div>
+        <div class="line strong"><span>Total / person</span><span id="outTotalPerPerson">$0.00</span></div>
+        <p class="round-note" id="roundNote" hidden></p>
+      </div>
+    </section>
+
+    <!-- BONUS FEATURE: tip-mood stamp -->
+    <div class="stamp-zone">
+      <div class="stamp tone-warm" id="stamp">GOOD TIP</div>
+    </div>
+
+    <p class="footer-msg">Thank you for dining with us</p>
+
+    <div class="receipt-edge bottom"></div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
